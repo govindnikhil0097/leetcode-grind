@@ -1,7 +1,9 @@
 class Solution:
     def removeDuplicates(self, nums: list[int]) -> int:
-        unique = sorted(set(nums))
-        k = len(unique)
-        for i in range(k):
-            nums[i] = unique[i]
+        n = len(nums)
+        k = 1
+        for i in range(1, n):
+            if nums[i] != nums[i-1]:
+                nums[k] = nums[i]
+                k += 1
         return k
